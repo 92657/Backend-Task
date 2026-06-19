@@ -4,7 +4,7 @@ dotenv.config()
 
 
 export const jsk=(req,res,next)=>{
-     const token = req.cookies.token;
+     const token = req.headers.authorization;
     if(!token){
         return res.send({
             msg:"Token Not Provided"

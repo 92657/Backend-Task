@@ -18,7 +18,7 @@ function Register() {
       Password: form.password,
     })
      .then((res) => {
-        alert("Login Successfull");
+        alert("Registration Successfull");
         navigate("/login");
       })
       .catch((err) => {
