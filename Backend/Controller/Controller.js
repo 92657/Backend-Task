@@ -1,5 +1,7 @@
 import User from "../Model/UserSchema.js";
 import Incident from "../Model/IncidentSchema.js";
+import { generate, jsk } from "../Mw.js";
+
 
 export const Register = (req, res) => {
   const { Name, Email, Password } = req.body;
@@ -30,8 +32,12 @@ export const Login = (req, res) => {
   User.findOne({ Email, Password })
     .then((user) => {
       if (user) {
+         const token = generate({
+        id: user._id,
+        email: user.Email,
+      });
         res.send({
-          msg: "Login successful",
+          msg: "Login successful",token
         });
       } else {
         res.send({
