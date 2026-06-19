@@ -1,4 +1,6 @@
 import jwt from 'jsonwebtoken'
+import dotenv from 'dotenv'
+dotenv.config()
 
 
 export const jsk=(req,res,next)=>{
@@ -10,7 +12,7 @@ export const jsk=(req,res,next)=>{
     }
     
     try{
-        const decoded=jwt.verify(token,"1212")
+        const decoded=jwt.verify(token,process.env.JWt_secret)
         req.student=decoded
         next()
     }catch{
